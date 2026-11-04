@@ -1,0 +1,40 @@
+SITIO WEB DISEINFO (HTML estatico)
+==================================
+
+Estructura
+  index.html                       Home
+  blog/index.html                  Listado del blog
+  blog/<entrada>/index.html        4 entradas con SEO (titulo, meta, canonical, Open Graph, JSON-LD)
+  aviso-legal/, politica-de-privacidad/, politica-de-cookies/   Plantillas legales (ver abajo)
+  assets/css/styles.css            Estilos
+  assets/fonts/                    Tipografias Inter y Caveat (alojadas en tu servidor, sin Google Fonts)
+  assets/img/                      Imagen del hero y favicon
+  sitemap.xml, robots.txt, 404.html
+
+Publicar
+  1. Sube TODO el contenido de esta carpeta a la raiz de tu hosting (public_html o similar).
+  2. Comprueba que https://diseinfo.com/ y https://diseinfo.com/blog/ cargan bien.
+  3. En Google Search Console, envia https://diseinfo.com/sitemap.xml
+  4. Si tu hosting es Apache, para usar 404.html anade a .htaccess:  ErrorDocument 404 /404.html
+
+Probar en local
+  Abre una terminal en esta carpeta y ejecuta:  python3 -m http.server 8000
+  Luego entra en http://localhost:8000
+  (Con doble clic sobre index.html se ve la home, pero los enlaces a carpetas necesitan un servidor.)
+
+Paginas legales: PENDIENTES DE COMPLETAR
+  - Las tres paginas son plantillas. Busca los campos resaltados "[COMPLETAR: ...]" (nombre o razon social,
+    NIF/CIF, domicilio, etc.) y rellenalos con tus datos reales.
+  - Estan marcadas con noindex para que Google no indexe la plantilla. Cuando las completes, borra la linea
+    <meta name="robots" content="noindex, follow"> de las tres paginas.
+  - Son un punto de partida, no asesoramiento juridico: conviene que un profesional las revise.
+  - La politica de cookies dice que la web no usa cookies ni analitica. Si anades Google Analytics, un mapa,
+    un video incrustado u otro servicio externo, hay que actualizarla y pedir consentimiento.
+
+Antes de publicar, revisa
+  - Precios (450, 790 y 1.290 euros) y plazos de las preguntas frecuentes: son orientativos.
+  - El boton de contacto abre el correo (info@diseinfo.com). Para un formulario hace falta un servicio que lo
+    envie (por ejemplo Formspree o Netlify Forms) o un script en tu servidor.
+  - Las entradas tienen fecha 2 de noviembre de 2026; cambiala en el HTML y en el sitemap si publicas otro dia.
+  - Logo: esta hecho con texto. Para usar tu archivo, cambia el contenido de <a class="xh-logo"> por un <img>.
+  - La imagen para redes sociales (og:image) es la del hero; lo ideal es una de 1200x630 px.
